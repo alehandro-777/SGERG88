@@ -1,4 +1,5 @@
 ﻿using Sgerg88fortran;
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,10 +18,10 @@ namespace SGERG_88_ConsoleApp
             new GasComponent
             {
                 Name = "Газ 1",
-                CO2 = 0.006, //0.006
+                CO2 = 0.006,
                 H2 = 0.0,
-                RM = 0.581,  //0.581
-                HS = 40.66   //40.66
+                RM = 0.581,
+                HS = 40.66
             },
             new GasComponent
             {
@@ -77,13 +78,22 @@ namespace SGERG_88_ConsoleApp
             new PTcondition { P = 120, TC = 36.85 },
             new PTcondition { P = 120, TC = 56.85 }
         };
-          
-            //комбинация входов теста
-            var i = 0;  //gas 1 - 6
-            var j = 0;  //conditions 1 - 10
 
-            Console.WriteLine($"Start Gerg-88 calc: {gases[i].Name} : P= {conditions[i].P} бар | T= {conditions[i].TC} грд.С");
-            Console.WriteLine("--------------------------------------------------------------------------");
+            //комбинация входов теста
+            //var i = 0;  //gas 1 - 6
+            //var j = 0;  //conditions 1 - 10
+            for (int i = 0; i < 6; i++)
+            {
+                for (int j = 0; j < 10; j++)
+                {
+                    Test(gases, conditions, i, j);
+                }
+            }
+        }
+
+        private static void Test(List<GasComponent> gases, List<PTcondition> conditions, int i, int j)
+        {
+            Console.Write($"Start Gerg-88 calc: {gases[i].Name} : P= {conditions[j].P} бар | T= {conditions[j].TC} грд.С -> ");
 
             var _sgerg = new SGERG_88_GOST_R();
 
@@ -103,7 +113,6 @@ namespace SGERG_88_ConsoleApp
 
 
             Console.WriteLine($" Z={Z} D={D}");
-
         }
     }
 }
